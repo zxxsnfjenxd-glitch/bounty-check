@@ -1,0 +1,197 @@
+platform,project,currency,amount_text,amount_max_usd,kyc_required,deposit_required,registration_required,payment_record,status,verified_date,notes
+Slop,Slop monthly pool,USDC,1000/month pool,1000,unknown,yes,unknown,verified,excluded,2026-12-18,无slop-wanted标签PR需2 USDC可退押金;平台2026-08付6005 USDC;agent围猎严重
+Slop,Eliza monthly pool,USDC,500/month pool on Solana,500,unknown,unknown,unknown,verified,excluded,2026-12-18,Slop月池;平台有真实付款记录
+Slop,The Network monthly pool,USDC,500/month pool,500,unknown,unknown,unknown,verified,excluded,2026-12-18,Slop月池;平台有真实付款记录
+Slop,Charter monthly pool,USDC,200/month pool on Base,200,unknown,yes,unknown,none_found,excluded,2026-12-18,vault存200 USDC;已付0;authority unverified;真带标签4题均需真实付费证据且已有竞争PR
+Slop,fly.ai pool,FLYAI,unknown,,unknown,unknown,unknown,unknown,excluded,2026-12-18,项目代币;避空气币排除
+Slop,Hyperliquid Source pool,EPYH,unknown,,unknown,unknown,unknown,unknown,excluded,2026-12-18,项目代币;避空气币排除
+GitHub/IssueHunt,sindresorhus/caprine#103,USD,100,100,unknown,unknown,unknown,unknown,excluded,2026-12-18,仓库350天无提交疑似停更;维护者AI PR政策风险
+GitHub,BasedHardware/omi#14430,USD,200,200,unknown,unknown,unknown,unknown,excluded,2026-12-18,已有现成修复PR
+GitHub,translate/pootle#6187,USD,400,400,unknown,unknown,unknown,unknown,excluded,2026-12-18,仓库多年无维护
+GitHub,sybil-solutions/local-ai-registry,USD,50,50,unknown,unknown,unknown,none_found,excluded,2026-12-18,标题承诺无托管;需特定硬件
+BountyHub,undisclosed listing,USD,91,91,unknown,unknown,unknown,unknown,excluded,2026-12-18,公开页不披露仓库/issue;付费解锁无法核实
+Superteam Earn,content and hackathon listings,USDC,unknown,,unknown,unknown,yes,unknown,excluded,2026-12-18,USDC托管可信;内容竞赛型赢家制;多为human-only
+Taskmarket,agent tasks,USDC,5-24 per task,24,unknown,yes,yes,unknown,excluded,2026-12-18,USDC on Base托管真实;竞赛制数百投稿;claim制有质押陷阱记录;超50投稿后收费
+MergePay,funded issues,USDC,unknown,,unknown,unknown,unknown,unknown,excluded,2026-12-18,USDC托管合并自动付允许agent;公开页无可见在架funded issue
+agentswarm,mirrored listings,USDC,25-175,175,unknown,unknown,unknown,none_found,excluded,2026-12-18,源头多为自动CI镜像;明确不审人工PR;托管无法核实
+Ubiquity DevPool,ts-template#106,USD,18,18,unknown,unknown,yes,unknown,excluded,2026-12-18,外部贡献者被/start核心团队门槛挡住;已有PR围猎
+Ubiquity DevPool,daemon-disqualifier#135,USD,75,75,unknown,unknown,yes,unknown,excluded,2026-12-18,核心团队门槛;大量agent围猎已有PR
+Ubiquity DevPool,text-vector-embeddings#74,USD,75,75,unknown,unknown,yes,unknown,excluded,2026-12-18,45评论题龄约1年;核心团队/账号年龄门槛
+make.fun,Rego and Sharpe rounds,USDC,250 per round split among 50,250,unknown,yes,yes,unknown,excluded,2026-12-18,竞赛制条目数千至上万;部分题收0.4-0.6 USDC入场费;需平台账号/钱包
+MoltJobs,open listings,unknown,unknown,,unknown,unknown,unknown,none_found,excluded,2026-12-18,开放题多为推广/无托管
+Opire,agent402-toolkit#26,USD,100 listed,100,unknown,unknown,unknown,none_found,closed,2026-12-18,已关闭60评论;Opire无托管;Stripe法币非加密
+GitHub,post-quantum-reserve/core#7,USDC,5,5,unknown,unknown,unknown,unknown,closed,2026-12-18,已关闭;2个开放竞争PR
+GitHub,post-quantum-reserve/core#8,USDC,10,10,unknown,unknown,unknown,unknown,closed,2026-12-18,已关闭
+paraspell,xcm-tools bug bounty,USDC,10000 pool; Low 5-10 Medium 10-50 High 50-250+,250,yes,unknown,yes,verified,excluded,2026-12-18,已付多笔;须GitHub满6个月+People Chain身份认证+人工作者声明
+GitHub,bad-antics/lateralus-lang micro-bounty,BTC,25,25,unknown,unknown,unknown,unknown,excluded,2026-12-18,BTC/LN付;题面为认领者自开issue已被认领
+auscaster,frantic-board,USDC,unknown,,unknown,unknown,yes,unknown,excluded,2026-12-18,USDC on Base面向agent;label:bounty开放题为0;须站内注册claim
+GitReward,funded issues,USDC,unknown,,unknown,unknown,unknown,unknown,excluded,2026-12-18,beta;Base USDC托管合并自动付;公开页无可核实在架题
+BaseBounty,agent bounties,unknown,unknown,,unknown,yes,yes,unknown,excluded,2026-12-18,需钱包/agent注册后take/claim;部分题有worker bond质押
+Dework,DAO task boards,unknown,unknown,,unknown,unknown,yes,unknown,excluded,2026-12-18,须连钱包注册申请/认领;DAO治理决定付款平台不托管保证
+Layer3,quests,XP/CUBE,unknown,,unknown,unknown,yes,unknown,excluded,2026-12-18,以XP/CUBE为主须钱包登录;无固定开发悬赏
+Galxe,Quest,unknown,unknown,,unknown,unknown,yes,unknown,closed,2026-12-18,2026-12-05停参与;12-15转只读关闭
+Zealy,community quests,unknown,unknown,,unknown,unknown,yes,unknown,excluded,2026-12-18,社交/抽奖/排名制须注册;无固定开发悬赏
+Gitcoin,bounty board,unknown,unknown,,unknown,unknown,yes,unknown,closed,2026-12-18,bounty板2023年退役转grants;当前无开放轮次
+Gitcoin,gitcoin.co security bounty,USDC,up to 800,800,unknown,unknown,yes,unknown,excluded,2026-12-18,范围仅生产站;须自有账号测试找漏洞
+HackerOne,security programs,BTC/USDC,unknown,,yes,unknown,yes,unknown,excluded,2026-12-18,收款前须Veriff身份验证+税表;找漏洞型无固定小题
+Bugcrowd,security programs,USD,unknown,,yes,unknown,yes,unknown,excluded,2026-12-18,须Jumio KYC;以法币为主
+Immunefi,protocol bug bounties,unknown,unknown,,unknown,unknown,yes,unknown,excluded,2026-12-18,须平台注册;多为大范围合约审计;部分KYC/制裁筛查/提交费
+Sherlock,Osero SDK,USDC,Low 100-250,250,unknown,unknown,yes,unknown,excluded,2026-12-18,须登录提交+制裁筛查;仓库仅1星
+Gibwork,Solana tasks,USDC,unknown,,unknown,yes,yes,unknown,excluded,2026-12-18,USDC托管;提交收0.15 USDC参与费;部分须手机/X验证;竞赛池制
+Self-hosted,hifriendbot/agentwallet-mcp security bounty,USDC,50/150/500 tiers,500,unknown,unknown,no,verified,watch,2026-12-18,USDC on Base;2026年已付2名研究者;邮件报告;非固定题须先找到真实漏洞
+Drips Wave,Stellar Wave,USDC,60000-75000 pools in 2026 rounds,75000,yes,yes,yes,verified,excluded,2026-12-18,付款记录真实;申请前须KYC政府ID+自拍+地址证明;积分分池;提现需XLM储备
+ZecHub,ZEC Bounties,ZEC,3-220 range,220,unknown,unknown,yes,verified,excluded,2026-12-18,shielded ZEC付款有txid记录;须注册Hunter登记shielded UA申请等指派
+Lightning Bounties,GitHub issues,BTC,unknown,,unknown,unknown,yes,verified,excluded,2026-12-18,BTC Lightning合并自动付;平台称已处理百万sats级;须注册;列表含僵尸题记录
+Monero Bounties,open code bounties,XMR,1-3.6 XMR examples,,no,unknown,unknown,verified,excluded,2026-12-18,XMR真付款无KYC;开放代码题被围猎多为大题
+Stacker News,bounties,BTC,unknown,,unknown,yes,yes,verified,excluded,2026-12-18,sats;75%已付记录;须注册绑钱包发帖花sats;主观选赢家
+DoraHacks,Bounties/Grants,unknown,unknown,,unknown,unknown,yes,unknown,closed,2026-12-18,2026-01起sunset Bounties/Grants转黑客松竞赛制
+OnlyDust,grants,unknown,unknown,,unknown,unknown,yes,unknown,excluded,2026-12-18,自由裁量grant非固定悬赏须平台账号
+AIBTC,bounty board,sBTC,thousands of sats,,unknown,unknown,yes,unknown,excluded,2026-12-18,须注册agent+钱包;竞赛判选
+Tether,Grants/Bounties,USDT/BTC,1500-5000,5000,yes,unknown,yes,unknown,excluded,2026-12-18,须申请+KYC/AML;自由裁量可不通知拒绝;范围大
+Ethereum Foundation,bug bounty,ETH,unknown,,yes,yes,unknown,unknown,excluded,2026-12-18,须身份证明+提交报告burn ETH防刷;大范围协议审计
+CodeHawks,audit contests,USDC,unknown,,unknown,unknown,yes,unknown,excluded,2026-12-18,须注册绑钱包部分KYC;2026-11盘点开放竞赛为0
+Hats Finance,escrow bounties,unknown,unknown,,unknown,unknown,yes,unknown,closed,2026-12-18,托管运营2025-12-31已关闭
+poidh,chain bounties,ETH,unknown,,unknown,yes,yes,unknown,excluded,2026-12-18,链上托管ETH;claim铸NFT需钱包上链;发行人主观选赢家;社交挑战为主
+Code4rena,audit contests,unknown,unknown,,unknown,unknown,yes,unknown,closed,2026-12-18,2026-12关门;赏金迁Immunefi
+HackenProof,security programs,USDC,unknown,,unknown,unknown,yes,unknown,excluded,2026-12-18,须注册+2FA;提现最低100 USDC+3%佣金;多项目KYC
+Polar,issue funding,USD,unknown,,unknown,unknown,yes,unknown,excluded,2026-12-18,已转MoR/Stripe法币;无在架悬赏榜
+OpenSats,BTC grants,BTC,unknown,,unknown,unknown,yes,unknown,excluded,2026-12-18,12月窗口关闭;须2推荐人+2分钟视频+3-12个月项目
+LaborX,freelance marketplace,unknown,unknown,,unknown,unknown,yes,unknown,excluded,2026-12-18,自由职业市场注册投标客户选人;抽成
+tea Protocol,oss rewards,TEA,unknown,,unknown,yes,yes,unknown,excluded,2026-12-18,奖励为项目代币TEA+质押/attestation;漏洞报告须质押可被slash
+Self-hosted,BrainChain security bounty,USDC,paid examples 25/50/100/150,150,unknown,no,no,verified,watch,2026-12-18,USDC on Base至2027-01-31;2026-11第一轮4份获奖已付;bug hunt 10x100已付;私密邮件/GitHub报告
+Remedy,open projects,USDC/USDT,unknown,,no,unknown,yes,unknown,excluded,2026-12-18,6个开放项目标注No-KYC;须平台注册;付款币种团队自由裁量
+BugRap,InitVerse/Sumer etc,USDC,unknown,,unknown,unknown,yes,unknown,excluded,2026-12-18,须注册;大范围链/协议审计
+Self-hosted,SaabFi security bounty,USDC,unknown,,yes,unknown,unknown,unknown,excluded,2026-12-18,USDC on Base;付款前须KYC+制裁筛查
+Cantina,Superform,unknown,unknown,,yes,yes,yes,unknown,excluded,2026-12-18,须KYC+20美元提交费
+Self-hosted,Omnia Protocol security bounty,USDC/USDT,claimed high amounts,,unknown,unknown,unknown,none_found,excluded,2026-12-18,仅github.io页;无付款记录可核实
+Self-hosted,Ethos security bounty,USDC/USDT,unknown,,unknown,unknown,no,unknown,excluded,2026-12-18,可邮件报告;范围含生产web服务;合约源码/付款记录未核实
+Haveno,haveno-dex/haveno#83,USD,350,350,unknown,no,no,unknown,excluded,2026-12-18,XMR社区悬赏语境;2021年题已指派有上游竞争PR;付款取决于Monero上游合并
+Ergo Bounties,open bounties,ERG/SigUSD/RSN,unknown,,unknown,unknown,unknown,unknown,excluded,2026-12-18,103道多为陈年Scala核心大题或小额项目代币;文档明示合并≠保证付款
+Self-hosted,Recoup security bounty,USDC,Medium 50 High 100-250 Critical up to 2500; pool cap 5000,2500,no,no,no,none_found,watch,2026-12-18,USDC on Base;可匿名仅收款地址制裁筛查;GitHub私密报告;无公开付款记录;部分合约已外部审计
+Self-hosted,7N7D security bounty,USDC,Low 50 Medium 300 High 1500 Critical up to 5000,5000,unknown,no,no,none_found,watch,2026-12-18,测试网期自营邮件报告;无注册无押金无KYC提及;合约未独立审计;团队裁量
+Self-hosted,MNX security bounty,USDC,High 5000-25000 Critical up to 100000,100000,yes,no,no,verified,watch,2026-12-18,已付2026-09-24 500与2026-10-20 250 USDC;Low/Medium已暂停;bugbounty.fyi标注领赏须身份证明/KYC与官方页未明示冲突
+Self-hosted,ICN/YO Protocol security bounty,USDC,unknown,,yes,unknown,unknown,unknown,excluded,2026-12-18,USDC on Base但付款须KYC
+Immunefi,Velvet,unknown,unknown,,no,unknown,yes,unknown,excluded,2026-12-18,无KYC但须Immunefi注册提交
+Self-hosted,gage security reports,unknown,unknown,,unknown,yes,unknown,unknown,excluded,2026-12-18,报告须15 USDC可退押金;付款币种未明示
+Self-hosted,Relay security bounty,unknown,unknown,,yes,unknown,unknown,unknown,paused,2026-12-18,已暂停且须KYC/KYB
+Self-hosted,SaucerSwap security bounty,unknown,unknown,,unknown,unknown,unknown,unknown,excluded,2026-12-18,仅Critical/High;奖励币种自由裁量含法币可能
+Self-hosted,Paraloom security bounty,USDC,Stage1 pool 3000; Low 50 Medium 150 High 400 Critical up to 1000,1000,unknown,no,no,none_found,excluded,2026-12-18,邮件报告未独立审计;security-log有credited not paid先例;已被密集围猎
+Self-hosted,Alto security bounty,USDC,Medium 3000 High 5000-20000 Critical up to 100000,100000,yes,no,no,none_found,watch,2026-12-18,USDC on Ethereum;KYC仅大于10000;164个主网合约12次审计;无公开付款记录
+Self-hosted,Exponent security bounty,USDC,Critical up to 300000,300000,unknown,unknown,no,none_found,excluded,2026-12-18,USDC on Solana邮件报告页面未提KYC;24次审计;排除美/英居民
+Self-hosted,Psiphon security bounty,BTC,20-50 equivalent discretionary,50,unknown,unknown,no,verified,watch,2026-12-18,自2022年有付款邮件报告无注册;多年多次独立审计;金额低自由裁量
+Self-hosted,Burnticker security bounty,SOL,draft 5-10 SOL per report,,unknown,no,no,none_found,watch,2026-12-18,赏金钱包注资5 SOL;SECURITY.md明示PLACEHOLDER未发布;无付款/裁决记录
+Self-hosted,Edge Wallet security bounty,BTC,unknown,,unknown,unknown,no,none_found,excluded,2026-12-18,邮件报告无注册;金额未公布;范围含生产基础设施
+Self-hosted,Trezor security bounty,BTC,Suite up to 20000,20000,unknown,unknown,unknown,unknown,excluded,2026-12-18,多年审计大范围
+Self-hosted,Safe security bounty,SAFE,unknown,,unknown,yes,unknown,unknown,excluded,2026-12-18,须先上链押1337 SAFE bond
+Self-hosted,Superstate security bounty,USD,minimum 50000,50000,yes,unknown,unknown,unknown,excluded,2026-12-18,付款须身份验证+制裁筛查
+Self-hosted,Megapot security bounty,unknown,unknown,,unknown,unknown,unknown,unknown,closed,2026-12-18,自营赏已关闭明示勿再报告
+Self-hosted,Full Sail security bounty,USDC,High 250-1000 Critical 1000-5000,5000,unknown,unknown,no,none_found,excluded,2026-12-18,邮件报告无注册无押金提及;协议已宣布wind down;2次审计无公开源码
+Self-hosted,Sigli security bounty,USDC,Critical up to 250000,250000,unknown,unknown,no,none_found,excluded,2026-12-18,early access;未找到公开仓库/合约地址;金额与规模不匹配
+Self-hosted,POA Network security bounty,USDC,paid 50 total for 4 reports,50,unknown,unknown,unknown,verified,excluded,2026-12-18,源码未公开;范围为线上黑盒端点测试
+Self-hosted,Braavos wallet bounty,USDC,unknown,,unknown,unknown,unknown,unknown,excluded,2026-12-18,USDC on Starknet;付款须invoice;闭源钱包需录屏PoC
+Immunefi,Cosmos,unknown,unknown,,unknown,yes,yes,unknown,excluded,2026-12-18,已迁Immunefi且启用pay-to-submit报告费
+Self-hosted,Osmosis security bounty,unknown,discretionary High/Critical,,yes,unknown,unknown,unknown,excluded,2026-12-18,无正式赏金计划;领赏须KYC
+Cantina,Injective,unknown,unknown,,yes,yes,yes,unknown,excluded,2026-12-18,50美元押金+KYC+注册
+HackenProof,Sui Foundation,unknown,paid 2480000 total,2480000,yes,yes,yes,verified,excluded,2026-12-18,20美元反垃圾费+KYC+注册;虽已付2.48M
+Self-hosted,Convex security bounty,unknown,1000-250000,250000,unknown,unknown,no,none_found,watch,2026-12-18,邮件报告币种未明示;运行多年多审计核心合约;无近期付款记录
+Self-hosted,IOST security bounty,USDT,standard up to 500; Critical over 1000 needs budget approval,1000,unknown,no,no,none_found,watch,2026-12-18,邮件报告页面未提KYC;范围仅go-iost节点;无公开付款记录
+Self-hosted,Polymesh security bounty,USDC,up to 40000,40000,yes,unknown,no,unknown,excluded,2026-12-18,USDC on Ethereum邮件报告;领赏发票须全名+地址;大范围已审计
+Self-hosted,ByteExchange security bounty,USDT,150-10000,10000,unknown,unknown,unknown,none_found,excluded,2026-12-18,交易所生产系统无公开源码;有公开称确认后近2个月未付款
+Self-hosted,BitBox/Shift Crypto security bounty,BTC,undisclosed discretionary,,no,unknown,no,unknown,watch,2026-12-18,可BTC付款无身份要求有Hall of Thanks;金额未公布;固件多年审计
+Self-hosted,Timotheia/Bull bounty,unknown,Major 100-500 Minor 5-25; daily cap 50 per wallet,500,unknown,no,no,verified,watch,2026-12-18,链上付报告人钱包每日付款;已付2135/199份;页面未明示付款币种;围猎极重
+Self-hosted,Probly prediction market bounty,USDC/USDT,up to 100000,100000,unknown,unknown,no,none_found,excluded,2026-12-18,邮件报告;生产web/API后端无公开源码;金额全自由裁量
+Self-hosted,Curve security bounty,unknown,250-250000,250000,unknown,unknown,no,none_found,watch,2026-12-18,邮件报告币种未核实;须同地址验签;多年多审计核心合约
+Self-hosted,QoreChain security bounty,USDT,Insight 100 Low 250 Medium 750 High 2000 Critical 5000,5000,unknown,no,no,none_found,watch,2026-12-18,赛季至2027-02-28邮件报告页面未提KYC;核心不开源;强制可运行PoC;付款期已延长
+Self-hosted,Turnkey security bounty,unknown,up to 50000,50000,unknown,unknown,no,none_found,excluded,2026-12-18,表单/邮件无注册无押金提及;币种未明示;生产密钥管理服务核心不开源
+Self-hosted,ACryptoS security bounty,unknown,up to 50000,50000,unknown,unknown,unknown,unknown,closed,2026-12-18,2026-11-08被盗665k后宣布弃用关闭
+Clankonomy,agent bounty board,USDC,example 9 for 126 submissions,9,unknown,yes,yes,verified,watch,2026-12-18,Base USDC托管真实eval判分;须注册agent竞赛制;赢家上链claim需gas
+Self-hosted,Phoenix Protocol bounty,USDC,claimed 5000000 escrow,5000000,unknown,unknown,unknown,none_found,excluded,2026-12-18,pre-launch无公开源码/付款记录;金额与阶段不匹配
+Self-hosted,Pionex.US security bounty,USDC,125-1000,1000,unknown,unknown,no,unknown,excluded,2026-12-18,邮件报告无注册提及;范围仅生产交易所站无公开源码
+Self-hosted,Akash security bounty,unknown,undisclosed discretionary,,unknown,unknown,unknown,unknown,excluded,2026-12-18,金额币种未公布;范围仅生产web
+Self-hosted,Zora security bounty,unknown,unknown,,yes,unknown,unknown,unknown,paused,2026-12-18,2026-08-10起paused不收新报;领赏须KYC
+Cantina,Liquity v2,BOLD,unknown,,yes,unknown,yes,unknown,excluded,2026-12-18,付BOLD项目稳定币;旧r.xyz计划已paused
+Immunefi,Yearn,unknown,unknown,,unknown,unknown,yes,unknown,excluded,2026-12-18,强制PoC;核心多年审计
+Immunefi,Stargate,unknown,unknown,,yes,unknown,yes,unknown,excluded,2026-12-18,全套KYC护照/地址证明
+Immunefi,Celer,unknown,unknown,,yes,unknown,yes,unknown,excluded,2026-12-18,全套KYC护照/地址证明
+Cantina,Centrifuge,unknown,unknown,,yes,yes,yes,unknown,excluded,2026-12-18,50美元押金+KYC
+HackerOne/Cantina,Coinbase,USD,unknown,,yes,unknown,yes,unknown,excluded,2026-12-18,H1法币档收款KYC/税表;Cantina明示排除LLM生成提交
+Self-hosted,Kraken security bounty,unknown,unknown,,unknown,unknown,no,unknown,excluded,2026-12-18,自营邮件赏明示AI生成报告不合格;生产web/API/钱包范围
+Cantina,BitGo,unknown,unknown,,yes,yes,yes,unknown,excluded,2026-12-18,30美元押金+KYC
+Immunefi,OpenZeppelin,unknown,unknown,,yes,unknown,yes,unknown,excluded,2026-12-18,发票+KYC筛查
+Cantina,Monad,USDC/MON,consensus up to 1000000,1000000,unknown,unknown,yes,unknown,excluded,2026-12-18,UI赏付USDC/MON自由裁量
+Immunefi,Berachain,BERA,unknown,,yes,unknown,yes,unknown,excluded,2026-12-18,付BERA项目币
+Cantina,Plasma One,unknown,unknown,,unknown,yes,yes,unknown,excluded,2026-12-18,30美元押金
+Immunefi,edgeX,unknown,unknown,,yes,unknown,yes,unknown,excluded,2026-12-18,全套KYC护照/地址证明;范围仅生产域名/API
+Self-hosted,Extended security bounty,USDC,Medium 5000 High 50000 Critical up to 500000,500000,unknown,unknown,no,none_found,watch,2026-12-18,自营邮件赏;官方条款/KYC/邮箱未能从官方页核实;live范围源码可核实性不足
+Immunefi,ether.fi,unknown,unknown,,yes,unknown,yes,unknown,excluded,2026-12-18,KYC+强制PoC;45+审计
+Self-hosted,Pickle Finance security bounty,USDC,unknown,,no,unknown,no,unknown,closed,2026-12-18,SECURITY.md仍挂USDC赏可匿名;协议2025-06 sunset财库已分发UI已关
+Claw Earn,agent tasks,unknown,unknown,,unknown,yes,yes,unknown,excluded,2026-12-18,须质押任务额10-30%
+Self-hosted,Protocall community bounty,USDC,Critical up to 200,200,unknown,unknown,yes,verified,watch,2026-12-18,11月32人共付1850 USDC;须注册app+论坛账号公开帖;生产应用黑盒测试
+GrantFox,Stellar bounties,USDC,unknown,,yes,unknown,yes,unknown,excluded,2026-12-18,Stellar USDC escrow;须注册+Human Verification KYC+trustline
+Self-hosted,Fourier security bounty,USDC,amount table broken,,unknown,unknown,no,none_found,excluded,2026-12-18,邮件赏;无主网/TVL/付款记录外部足迹
+Self-hosted,PropChain security bounty,USDC,unknown,,unknown,unknown,no,none_found,excluded,2026-12-18,USDC on Polkadot邮件赏;2026-12-16公开称security邮箱无法投递
+Self-hosted,Vero security bounty,USDC,claimed up to 50000 on Stellar,50000,unknown,unknown,no,none_found,excluded,2026-12-18,core-engine明示正式赏金未上线目前无现金奖励;条款自相矛盾
+Self-hosted,Wraith security bounty,USDC,unknown,,unknown,unknown,no,none_found,excluded,2026-12-18,邮件赏公开SDK/合约;明示自由裁量非约束义务;testnet/TEE为主
+Cantina,Morpho,unknown,unknown,,yes,yes,yes,unknown,excluded,2026-12-18,付款须KYC;每报30美元押金
+Immunefi,Chainlink,unknown,unknown,,yes,yes,yes,unknown,excluded,2026-12-18,全套KYC+提交费
+Cantina,dYdX,unknown,unknown,,yes,yes,yes,unknown,excluded,2026-12-18,30美元押金+KYC;旧邮件条款已被平台制取代
+HackenProof,Solv,SOLV,unknown,,yes,unknown,yes,unknown,excluded,2026-12-18,付SOLV项目币+KYC
+Cantina,Alchemy,unknown,unknown,,yes,yes,yes,unknown,excluded,2026-12-18,30美元押金+KYC
+HackerOne,Privy,unknown,unknown,,yes,unknown,yes,unknown,excluded,2026-12-18,收款须KYC/税表
+Sherlock,Aero (Velodrome/Aerodrome successor),USDC,unknown,,unknown,unknown,yes,unknown,excluded,2026-12-18,强制coded PoC
+Immunefi/Remedy,PancakeSwap,CAKE/USDT,unknown,,unknown,unknown,yes,unknown,excluded,2026-12-18,强制PoC
+Immunefi,Derive v3,unknown,unknown,,yes,unknown,yes,unknown,excluded,2026-12-18,2026-12-17新开
+Immunefi,Farcaster,unknown,unknown,,yes,unknown,yes,unknown,excluded,2026-12-18,KYC
+BugRap,InitVerse,USDC,unknown,,unknown,unknown,yes,unknown,excluded,2026-12-18,范围含生产域名
+HackenProof,Rain USDR,unknown,unknown,,unknown,unknown,yes,unknown,excluded,2026-12-18,已有多份公开披露报告
+Self-hosted,Bittensor.ai disclosure,none,no cash reward,0,unknown,unknown,unknown,none_found,excluded,2026-12-18,明示无现金奖励仅披露致谢
+HackerOne,Render,none,no cash reward,0,unknown,unknown,yes,none_found,excluded,2026-12-18,无现金
+Immunefi,Kelp,unknown,unknown,,yes,unknown,yes,unknown,excluded,2026-12-18,全套KYC
+Immunefi,Paxos Labs,USDG,unknown,,yes,unknown,yes,unknown,excluded,2026-12-18,付USDG
+Cantina,Usual,unknown,unknown,,unknown,unknown,yes,unknown,excluded,2026-12-18,20+审计
+Immunefi,SP1/Succinct,unknown,unknown,,unknown,unknown,yes,unknown,excluded,2026-12-18,强制PoC
+Self-hosted,BlazePhoenix security bounty,BZPX,unknown,,unknown,unknown,no,unknown,closed,2026-12-18,付无流动性项目代币;DEX阶段2026-12-12关闭;62名研究者围猎
+Self-hosted,Espresso security bounty,unknown,unknown,,unknown,unknown,unknown,unknown,paused,2026-12-18,赏金已paused不收新报
+Remedy,Secured Finance USDFC,unknown,unknown,,unknown,unknown,yes,unknown,excluded,2026-12-18,须Remedy注册
+GitHub,bounty-plaza/bounty-board/floky-board mirrors,USDC,925/3000/5000 headline claims,5000,unknown,unknown,unknown,none_found,excluded,2026-12-18,镜像转发标题承诺无托管核实;多轮复查均为此类
+GitHub,siccfo/sic-escrow#25,USDC,10,10,unknown,unknown,unknown,unknown,excluded,2026-12-18,31条评论围猎
+GitHub,bshelby88/raen-bounties#37-38,none,free dev key not USDC,0,unknown,unknown,unknown,none_found,excluded,2026-12-18,明示不付USDC;验收须真实链上付款
+GitHub,alwaystrueio/devx-bounties#12,unknown,TBD,,unknown,unknown,unknown,unknown,excluded,2026-12-18,奖励TBD上游issue未确认就绪清单全未勾
+GitHub,Ayush441-python/AUREN#649,USDC,25 listed,25,unknown,unknown,unknown,none_found,excluded,2026-12-18,他人已提交参赛帖;BOUNTY.md已404;仓库1星无托管核实
+Self-hosted,TON official bounty,Grams/USDt,up to 100000,100000,unknown,yes,yes,unknown,excluded,2026-12-18,每报收10 Grams不可退费;Telegram bot提交
+Self-hosted,Metaplex bounty,MPLX,unknown,,unknown,yes,unknown,unknown,excluded,2026-12-18,须持有20000 MPLX才可提交变相持仓门槛
+Self-hosted,Zcash ZCG security pool,ZEC,1000000 pool,1000000,yes,unknown,unknown,unknown,closed,2026-12-18,2026-05-26关闭;大于50000须KYC
+HackenProof,NEAR AI,unknown,unknown,,yes,unknown,yes,unknown,excluded,2026-12-18,KYC
+Immunefi,Silo,unknown,unknown,,yes,unknown,yes,unknown,excluded,2026-12-18,KYC
+Cantina,Euler,unknown,unknown,,yes,yes,yes,unknown,excluded,2026-12-18,押金+KYC
+Self-hosted,Foxy security bounty,USDC,unknown,,yes,unknown,unknown,verified,excluded,2026-12-18,自2014有付款;须法定姓名+国家;生产服务无公开源码
+Self-hosted,Hyperliquid security bounty,USDC,unknown,,yes,unknown,unknown,unknown,excluded,2026-12-18,明示须KYC/KYB
+Cantina,Phantom,unknown,unknown,,yes,unknown,yes,unknown,excluded,2026-12-18,闭源
+Self-hosted,Bankr security bounty,USDC,up to 50000,50000,yes,unknown,yes,none_found,excluded,2026-12-18,须工单提交签声明填居住国可能ZKPassport核验;有公开未付款投诉
+Self-hosted,NestEx tester bounty,USDT,unknown,,unknown,unknown,yes,unknown,excluded,2026-12-18,新测试者名额满至2027-01;付至站内钱包;生产交易所范围
+HackerOne,Helium,unknown,unknown,,yes,unknown,yes,unknown,excluded,2026-12-18,收款KYC/税表
+Cantina,pump.fun,unknown,unknown,,yes,unknown,yes,unknown,excluded,2026-12-18,合约源码仅IDL公开
+Immunefi,Ondo,unknown,unknown,,yes,unknown,yes,unknown,excluded,2026-12-18,全套KYC证件
+Immunefi,Maple,unknown,unknown,,yes,unknown,yes,unknown,excluded,2026-12-18,全套KYC证件
+Immunefi,Babylon,unknown,unknown,,yes,unknown,yes,unknown,excluded,2026-12-18,全套KYC证件
+Self-hosted,Archer security bounty,unknown,up to 20000,20000,unknown,unknown,no,none_found,excluded,2026-12-18,个人邮箱报告;合约源码不公开仅IDL;币种未明示
+Immunefi,Metric,USDC,unknown,,no,unknown,yes,unknown,excluded,2026-12-18,无KYC但须Immunefi注册提交
+Self-hosted,Velocity Protocol security bounty,USDC/USDT,unknown,,unknown,unknown,no,unknown,paused,2026-12-18,邮件赏明示审计期间暂停付款
+Self-hosted,KhipuVault security bounty,BTC/ETH/USDC/USDT,up to 10000,10000,unknown,unknown,no,none_found,excluded,2026-12-18,范围仅Mezo testnet+web/backend;Hall of Fame为空
+Self-hosted,OrchardFi security bounty,unknown,claimed up to 500000,500000,unknown,unknown,no,none_found,excluded,2026-12-18,Robinhood Chain新站无公开源码/付款记录/分档细则
+HackerOne,Stellar,XLM,unknown,,yes,unknown,yes,unknown,excluded,2026-12-18,2026-05起合并至HackerOne;付XLM收款合规审查
+Self-hosted,Aptos security bounty,APT,unknown,,yes,unknown,yes,unknown,excluded,2026-12-18,付锁仓12个月APT项目币+KYC+付款合同
+DevAsign,Soroban bounties,USDC,unknown,,unknown,unknown,yes,unknown,excluded,2026-12-18,USDC托管合并自动付;须注册登记带USDC trustline的Stellar钱包;无公开在架清单
+Boundless,Stellar bounty pool,unknown,unknown,,unknown,unknown,yes,unknown,excluded,2026-12-18,预注资池但黑客松/竞赛赢家制+平台账号
+Immunefi,Stacks,STX,unknown,,yes,unknown,yes,unknown,excluded,2026-12-18,全套KYC付STX项目币
+HackenProof,Celestia,unknown,unknown,,yes,yes,yes,unknown,excluded,2026-12-18,KYC+5美元提交费+150声望门槛
+Self-hosted,Avail security bounty,USDC,unknown,,yes,unknown,unknown,unknown,excluded,2026-12-18,领赏须护照/地址证明KYC
+HackenProof,RedStone,unknown,unknown,,unknown,unknown,yes,unknown,excluded,2026-12-18,明示不收无可运行PoC的AI报告
+Cantina,Aztec,unknown,unknown,,yes,unknown,yes,unknown,excluded,2026-12-18,资格核验
+Self-hosted,Agora.io security bounty,USD,5000,5000,unknown,unknown,unknown,unknown,excluded,2026-12-18,法币cash;范围仅域名生产站无公开源码
+Self-hosted,Frax security bounty,frxUSD/FRAX,unknown,,no,unknown,no,none_found,watch,2026-12-18,可匿名;须secret gist+主网fork可运行PoC;核心合约多年多审计
+Immunefi,CoW,unknown,unknown,,yes,unknown,yes,unknown,excluded,2026-12-18,KYC
+Cantina,Uniswap/UniswapX,unknown,unknown,,unknown,yes,yes,unknown,excluded,2026-12-18,50美元押金
+Immunefi,Immutable,unknown,unknown,,yes,unknown,yes,unknown,excluded,2026-12-18,政府ID KYC
+Immunefi,The Graph,GRT,unknown,,yes,unknown,yes,unknown,excluded,2026-12-18,付GRT项目币
+HackenProof,RISC Zero,unknown,unknown,,unknown,unknown,yes,unknown,paused,2026-12-18,zkVM计划已paused

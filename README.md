@@ -57,6 +57,18 @@ Output: a 0–100 score plus a verdict — `WORTH TRYING` / `RISKY` / `SKIP`
 否则为 0。否定句不会误报："no deposit required"/"无需押金" 不扣押金分，
 "AI contributions are not banned" 不判 AI 禁令。
 
+## Bonus dataset / 附带数据集
+
+[`data/`](data/) — a 196-row snapshot (verified 2026-12-18) of
+crypto-paying bounty programs/platforms with payout currency, KYC,
+deposit, registration and verified-payment fields, plus a zero-dep
+filter CLI: `python3 data/query.py --currency USDC --kyc no --deposit no`.
+Snapshot, not live data — re-verify before chasing anything. See
+[`data/README.md`](data/README.md).
+
+附带 196 行加密悬赏数据集（2026-12-18 核实快照，非实时）：付款币种、
+KYC、押金、注册门槛、真实付款记录，带零依赖查询脚本。
+
 ## Tests / 测试
 
 ```bash
