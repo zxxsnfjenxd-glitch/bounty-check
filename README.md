@@ -44,6 +44,7 @@ issue 约 3 次请求）。Python 3.9+。
 | Amount & currency / 金额与币种 | Extracts `$100`, `50 USDC`, `0.5 ETH`… from title/body/labels, flags crypto vs fiat; no amount found = verify payout / 从标题/正文/标签提取金额并区分加密货币与法币；找不到金额需核实 |
 | Stake / deposit required / 押金质押 | Some bots close your PR unless you pay a deposit first (-30) / 有些机器人要求先交押金否则关 PR（-30） |
 | Open PRs referencing the issue / 竞争 PR | Someone already solved it; a duplicate PR rarely wins (1 PR: -40, 2+: -60) / 已有人做完，重复 PR 很难赢（1 个 -40，2 个以上 -60） |
+| AI-contribution policy / AI 贡献政策 | Some repos ban AI-generated PRs outright (-50) or require disclosure; scanned from issue text + repo description (not CONTRIBUTING.md, so no mention ≠ allowed) / 有些仓库明文禁止 AI 生成 PR（-50）或要求披露；只扫 issue 文本与仓库描述，不扫 CONTRIBUTING.md，没提及不等于允许 |
 
 Output: a 0–100 score plus a verdict — `WORTH TRYING` / `RISKY` / `SKIP`
 （值得一试 / 有风险 / 跳过）. Batch mode prints a ranked leaderboard;
@@ -55,14 +56,13 @@ Output: a 0–100 score plus a verdict — `WORTH TRYING` / `RISKY` / `SKIP`
 ## Tests / 测试
 
 ```bash
-python3 -m unittest discover -s tests -v   # 21 tests
+python3 -m unittest discover -s tests -v   # 29 tests
 ```
 
 ## Roadmap
 
 - Check bounty platform funding (IssueHunt / Algora badges)
-- Optional GitHub token support for higher rate limits
-- AI-contribution policy detection (some repos ban AI PRs outright)
+- Also scan CONTRIBUTING.md for the AI-contribution policy
 
 ## License
 

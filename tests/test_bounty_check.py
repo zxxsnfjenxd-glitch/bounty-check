@@ -165,5 +165,67 @@ class TestBatchHelpers(unittest.TestCase):
         self.assertEqual([r["score"] for r in ranked], [90, 40, 40, None])
 
 
+
+class TestAiPolicy(unittest.TestCase):
+    def test_banned_en_and_zh(self):
+        from bounty_check import detect_ai_policy
+        self.assertEqual(detect_ai_policy(
+            "No AI-generated pull requests, please."), "banned")
+        self.assertEqual(detect_ai_policy(
+            "AI-generated contributions are not accepted."), "banned")
+        self.assertEqual(detect_ai_policy(
+            "禁止使用 AI 生成代码提交 PR"), "banned")
+
+    def test_disclose_en_and_zh(self):
+        from bounty_check import detect_ai_policy
+        self.assertEqual(detect_ai_policy(
+            "Please disclose any AI assistance in your PR."), "disclose")
+        self.assertEqual(detect_ai_policy("使用 AI 需披露"), "disclose")
+
+    def test_none_and_ban_wins_over_disclose(self):
+        from bounty_check import detect_ai_policy
+        self.assertIsNone(detect_ai_policy("fix the parser, $50 bounty"))
+        self.assertIsNone(detect_ai_policy(None))
+        self.assertEqual(detect_ai_policy(
+            "No AI-generated PRs. Disclose AI use if any."), "banned")
+
+    def test_banned_penalized_in_score(self):
+        base, _ = score(repo(), issue(title="$10 fix"), now=NOW)
+        pts, findings = score(
+            repo(), issue(title="$10 fix",
+                          body="No AI-generated contributions."),
+            now=NOW)
+        self.assertEqual(base - pts, 50)
+        self.assertTrue(any("BANNED" in f[1] for f in findings))
+
+    def test_disclose_not_penalized(self):
+        base, _ = score(repo(), issue(title="$10 fix"), now=NOW)
+        pts, findings = score(
+            repo(), issue(title="$10 fix",
+                          body="Please disclose AI assistance."),
+            now=NOW)
+        self.assertEqual(pts, base)
+        self.assertTrue(any("disclosed" in f[1] for f in findings))
+
+    def test_repo_description_scanned(self):
+        pts, _ = score(
+            repo(description="No AI-generated PRs accepted"),
+            issue(title="$10 fix"), now=NOW)
+        base, _ = score(repo(), issue(title="$10 fix"), now=NOW)
+        self.assertEqual(base - pts, 50)
+
+
+class TestTokenHeaders(unittest.TestCase):
+    def test_no_token_no_auth_header(self):
+        from bounty_check import build_headers
+        self.assertNotIn("Authorization", build_headers())
+        self.assertNotIn("Authorization", build_headers(None))
+
+    def test_token_adds_bearer(self):
+        from bounty_check import build_headers
+        self.assertEqual(build_headers("abc123")["Authorization"],
+                         "Bearer abc123")
+
+
 if __name__ == "__main__":
     unittest.main()
