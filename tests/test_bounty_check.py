@@ -229,3 +229,92 @@ class TestTokenHeaders(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestV04Fixes(unittest.TestCase):
+    def test_url_host_anchored(self):
+        for bad in ("https://evil.com/github.com/a/b/issues/1",
+                    "https://github.com.evil.com/a/b/issues/1",
+                    "https://github.com/a/b/pull/1"):
+            with self.assertRaises(ValueError):
+                parse_issue_url(bad)
+        self.assertEqual(parse_issue_url("github.com/a/b/issues/7"), ("a", "b", 7))
+        self.assertEqual(
+            parse_issue_url("https://github.com/a/b/issues/7#issuecomment-1"),
+            ("a", "b", 7))
+
+    def test_amount_k_m_suffix(self):
+        got = extract_bounty_amounts("Bounty: $5k or 2.5k USDC, pool 1M USDC")
+        self.assertEqual([(a["amount"], a["currency"]) for a in got],
+                         [(5000.0, "USD"), (2500.0, "USDC"), (1000000.0, "USDC")])
+        # currency starting with M must not be eaten as a suffix
+        got = extract_bounty_amounts("100 MATIC reward")
+        self.assertEqual([(a["amount"], a["currency"]) for a in got],
+                         [(100.0, "MATIC")])
+
+    def test_stake_negation_not_flagged(self):
+        for ok in ("No deposit required to participate.",
+                   "A deposit is not required.",
+                   "无需押金，直接提交即可",
+                   "no staking needed here"):
+            self.assertFalse(detect_stake_requirement(ok), ok)
+        # negation for one thing must not hide a real requirement after it
+        self.assertTrue(detect_stake_requirement(
+            "No deposit required, but staking is required to claim."))
+        self.assertTrue(detect_stake_requirement("deposit required: 2 USDC"))
+
+    def test_ai_ban_negation_not_flagged(self):
+        from bounty_check import detect_ai_policy
+        self.assertIsNone(detect_ai_policy(
+            "AI-generated contributions are not banned here."))
+        self.assertIsNone(detect_ai_policy("No ban on AI-generated PRs."))
+        self.assertEqual(detect_ai_policy(
+            "AI-generated contributions are not accepted."), "banned")
+
+    def test_pull_request_scored_as_skip(self):
+        pts, findings = score(repo(), issue(pull_request={"url": "x"}), now=NOW)
+        self.assertEqual(pts, 0)
+        self.assertTrue(any("pull request" in f[1] for f in findings))
+
+    def test_timeline_pagination(self):
+        import bounty_check
+        pages = {1: [{"event": "commented"}] * 100,
+                 2: [xref(875)]}
+        orig = bounty_check.fetch_json
+        bounty_check.fetch_json = lambda url, token=None: pages[
+            int(url.rsplit("page=", 1)[1])]
+        try:
+            events = bounty_check.fetch_timeline("a", "b", 1)
+        finally:
+            bounty_check.fetch_json = orig
+        self.assertEqual(len(events), 101)
+        self.assertEqual(extract_competing_prs(events), [875])
+
+
+class TestAmountFormsAndStaleness(unittest.TestCase):
+    def test_dollar_crypto_is_crypto_not_fiat(self):
+        got = extract_bounty_amounts("$100 USDC bounty")
+        self.assertEqual([(a["amount"], a["currency"], a["crypto"])
+                          for a in got], [(100.0, "USDC", True)])
+
+    def test_currency_first_amount(self):
+        got = extract_bounty_amounts("USDC 100 reward, USDT $50 bonus")
+        self.assertEqual([(a["amount"], a["currency"]) for a in got],
+                         [(100.0, "USDC"), (50.0, "USDT")])
+
+    def test_plain_dollar_still_fiat(self):
+        got = extract_bounty_amounts("$100 bounty")
+        self.assertEqual([(a["currency"], a["crypto"]) for a in got],
+                         [("USD", False)])
+
+    def test_stale_issue_penalized(self):
+        fresh, _ = score(repo(), issue(
+            updated_at="2026-12-15T00:00:00Z"), now=NOW)
+        stale, findings = score(repo(), issue(
+            updated_at="2025-01-01T00:00:00Z"), now=NOW)
+        self.assertEqual(fresh - stale, 25)
+        self.assertTrue(any("untouched" in f[1] for f in findings))
+
+    def test_missing_updated_at_no_penalty(self):
+        pts, _ = score(repo(), issue(), now=NOW)
+        self.assertGreaterEqual(pts, 90)

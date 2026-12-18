@@ -29,19 +29,31 @@ import sys
 import urllib.request
 from datetime import datetime, timezone
 
-ISSUE_RE = re.compile(r"github\.com/([^/]+)/([^/]+)/issues/(\d+)")
+__version__ = "0.4.1"
+# Anchored to a real github.com host: rejects lookalikes such as
+# evil.com/github.com/a/b/issues/1 and github.com.evil.com/...
+ISSUE_RE = re.compile(
+    r"^(?:https?://)?(?:www\.)?github\.com/([\w.-]+)/([\w.-]+)/issues/(\d+)"
+    r"(?:[/?#]|$)")
 BOUNTY_WORDS = ("bounty", "reward", "paid", "💎", "💰", "$")
 
 CRYPTO = {"BTC", "ETH", "USDC", "USDT", "SOL", "DAI", "MATIC", "POL",
           "ARB", "OP", "BNB", "XRP", "DOGE", "LTC", "NEAR", "AVAX"}
 FIAT = {"USD", "EUR", "GBP", "CNY", "JPY", "INR"}
 SYMBOLS = {"$": "USD", "€": "EUR", "£": "GBP", "¥": "CNY"}
-# "$100" / "€50.5"  and  "100 USDC" / "0.5 ETH" / "100 dollars"
+# "$100" / "€50.5" / "$100 USDC" (crypto, not fiat!) /
+# "100 USDC" / "0.5 ETH" / "100 dollars" / "USDC 100" (currency-first,
+# common in bounty titles; restricted to major tickers to avoid
+# matching ordinary words like "op 100")
 _AMOUNT_RE = re.compile(
-    r"(?P<sym>[$€£¥])\s?(?P<sym_amt>\d[\d,]*(?:\.\d+)?)"
-    r"|(?P<amt>\d[\d,]*(?:\.\d+)?)\s?(?P<cur>"
+    r"(?P<sym>[$€£¥])\s?(?P<sym_amt>\d[\d,]*(?:\.\d+)?)(?P<sym_sfx>[kKmM])?"
+    r"(?:\s?(?P<sym_cur>" + "|".join(sorted(CRYPTO)) + r"))?\b"
+    r"|(?P<cf_cur>USDC|USDT|BTC|ETH|SOL|DAI)\s?[$€£¥]?\s?"
+    r"(?P<cf_amt>\d[\d,]*(?:\.\d+)?)(?P<cf_sfx>[kKmM])?\b"
+    r"|(?P<amt>\d[\d,]*(?:\.\d+)?)(?P<sfx>[kKmM])?\s?(?P<cur>"
     + "|".join(sorted(CRYPTO | FIAT)) + r"|dollars?)\b",
     re.IGNORECASE)
+_SUFFIX_MULT = {"k": 1_000.0, "m": 1_000_000.0}
 _STAKE_RE = re.compile(
     r"\b(stake|staking|deposit)\b[^.\n]{0,40}\b(required|must|need|fee)\b"
     r"|\b(required|must|need)\b[^.\n]{0,40}\b(stake|deposit)\b"
@@ -59,12 +71,22 @@ def extract_bounty_amounts(text: str) -> list:
     out, seen = [], set()
     for m in _AMOUNT_RE.finditer(text or ""):
         if m.group("sym"):
-            currency = SYMBOLS[m.group("sym")]
+            # "$100 USDC" is crypto paid in USDC, not fiat USD.
+            currency = (m.group("sym_cur").upper() if m.group("sym_cur")
+                        else SYMBOLS[m.group("sym")])
             amount = float(m.group("sym_amt").replace(",", ""))
+            sfx = m.group("sym_sfx")
+        elif m.group("cf_cur"):
+            currency = m.group("cf_cur").upper()
+            amount = float(m.group("cf_amt").replace(",", ""))
+            sfx = m.group("cf_sfx")
         else:
             cur = m.group("cur").upper()
             currency = "USD" if cur.startswith("DOLLAR") else cur
             amount = float(m.group("amt").replace(",", ""))
+            sfx = m.group("sfx")
+        if sfx:  # "$5k" / "2.5k USDC" / "1M USDC"
+            amount *= _SUFFIX_MULT[sfx.lower()]
         key = (amount, currency)
         if key in seen or amount <= 0:
             continue
@@ -94,6 +116,11 @@ _AI_DISCLOSE_RE = re.compile(
     re.IGNORECASE)
 
 
+_NEGATED_BAN_RE = re.compile(
+    r"\b(?:not|never|n't)\s+(?:banned|prohibited|rejected|forbidden)\b"
+    r"|\bno\s+ban\b[^.\n]{0,40}", re.IGNORECASE)
+
+
 def detect_ai_policy(text: str):
     """AI-contribution policy mentioned in issue/repo text. Pure function.
 
@@ -102,7 +129,9 @@ def detect_ai_policy(text: str):
     it only sees the issue title/body/labels and repo description, not
     CONTRIBUTING.md, so None means "not mentioned here", not "allowed".
     """
-    text = text or ""
+    # "AI contributions are not banned" / "no ban on AI PRs" must not
+    # trip the ban patterns ("not accepted" still counts as a ban).
+    text = _NEGATED_BAN_RE.sub("allowed", text or "")
     if _AI_BAN_RE.search(text):
         return "banned"
     if _AI_DISCLOSE_RE.search(text):
@@ -110,13 +139,25 @@ def detect_ai_policy(text: str):
     return None
 
 
+_NEGATED_STAKE_RE = re.compile(
+    r"\b(?:no|not|never|without|n't)\b[^.,\n]{0,30}"
+    r"\b(?:stake|staking|deposit|fee)\b[^.,\n]{0,20}"
+    r"|\b(?:stake|staking|deposit)\b[^.,\n]{0,20}"
+    r"\b(?:not|never|n't)\b[^.,\n]{0,20}\b(?:required|needed|necessary)\b"
+    r"|(?:无需|不需要|不用|免)[^，。\n]{0,10}(?:押金|质押|保证金)"
+    r"|(?:押金|质押|保证金)[^，。\n]{0,10}(?:不需|无需|不需要)",
+    re.IGNORECASE)
+
+
 def detect_stake_requirement(text: str) -> bool:
     """True if the text demands a stake/deposit to participate.
 
     Learned the hard way: some bounty bots close your PR unless you
-    pay a deposit within an hour. Pure function.
+    pay a deposit within an hour. Negations ("no deposit required",
+    无需押金) are stripped first so they do not false-positive.
+    Pure function.
     """
-    return bool(_STAKE_RE.search(text or ""))
+    return bool(_STAKE_RE.search(_NEGATED_STAKE_RE.sub(" ", text or "")))
 
 
 def parse_url_list(text: str) -> list:
@@ -196,11 +237,36 @@ def score(repo: dict, issue: dict, now=None, competing_prs=None):
         findings.append((False, f"repo pushed {pushed_days}d ago (likely stale)",
                          f"仓库 {pushed_days} 天前有提交（疑似停更）"))
 
+    if issue.get("pull_request"):
+        # The issues API also returns PRs; a PR number is not a bounty.
+        pts -= 100
+        findings.append((False, "this is a pull request, not an issue",
+                         "这是 PR 不是 issue"))
     if issue.get("state") != "open":
         pts -= 100
         findings.append((False, "issue is closed", "issue 已关闭"))
     else:
         findings.append((True, "issue open", "issue 开放中"))
+
+    # A bounty nobody has touched in a year is usually dead money even
+    # if the repo is active: maintainers stop checking/paying it.
+    if issue.get("updated_at"):
+        idle_days = days_since(issue["updated_at"], now)
+        if idle_days > 365:
+            pts -= 25
+            findings.append((False,
+                             f"issue untouched for {idle_days}d "
+                             f"(likely abandoned bounty, -25)",
+                             f"issue 已 {idle_days} 天无人问津"
+                             f"（悬赏多半已死，-25）"))
+        elif idle_days > 180:
+            pts -= 15
+            findings.append((False,
+                             f"issue untouched for {idle_days}d (-15)",
+                             f"issue 已 {idle_days} 天无人问津（-15）"))
+        else:
+            findings.append((True, f"issue updated {idle_days}d ago",
+                             f"issue {idle_days} 天前有更新"))
 
     assignees = issue.get("assignees") or []
     if assignees:
@@ -291,7 +357,7 @@ def verdict(pts: int):
 def build_headers(token=None) -> dict:
     """Request headers; optional token lifts the 60 req/h unauth limit."""
     headers = {"Accept": "application/vnd.github+json",
-               "User-Agent": "bounty-check/0.3"}
+               "User-Agent": f"bounty-check/{__version__}"}
     if token:
         headers["Authorization"] = f"Bearer {token}"
     return headers
@@ -303,6 +369,23 @@ def fetch_json(url: str, token=None):
         return json.load(r)
 
 
+def fetch_timeline(owner, repo_name, num, token=None, max_pages=5):
+    """All timeline events, paginated. Competing-PR cross-references
+    past the first 100 events used to be invisible, which is exactly
+    how a crowded issue could look uncontested."""
+    events = []
+    for page in range(1, max_pages + 1):
+        batch = fetch_json(
+            f"https://api.github.com/repos/{owner}/{repo_name}"
+            f"/issues/{num}/timeline?per_page=100&page={page}", token)
+        if not isinstance(batch, list):
+            break
+        events.extend(batch)
+        if len(batch) < 100:
+            break
+    return events
+
+
 def check_one(url: str, token=None) -> dict:
     """Fetch and score one issue; errors are captured, not raised."""
     try:
@@ -312,9 +395,7 @@ def check_one(url: str, token=None) -> dict:
             f"https://api.github.com/repos/{owner}/{repo_name}/issues/{num}",
             token)
         try:
-            events = fetch_json(
-                f"https://api.github.com/repos/{owner}/{repo_name}"
-                f"/issues/{num}/timeline?per_page=100", token)
+            events = fetch_timeline(owner, repo_name, num, token)
             competing = extract_competing_prs(events)
         except Exception:
             competing = None  # unknown; score without it rather than guess
@@ -330,6 +411,7 @@ def check_one(url: str, token=None) -> dict:
             "ai_policy": detect_ai_policy(
                 text + " " + (repo.get("description") or "")),
             "competing_prs": competing,
+            "is_pull_request": bool(issue.get("pull_request")),
             "findings": [{"ok": ok, "en": en, "zh": zh}
                          for ok, en, zh in findings],
         }
@@ -344,6 +426,8 @@ def main(argv=None):
     ap.add_argument("--file", help="file with one issue URL per line")
     ap.add_argument("--zh", action="store_true", help="Chinese output")
     ap.add_argument("--json", action="store_true", help="JSON output")
+    ap.add_argument("--version", action="version",
+                    version=f"bounty-check {__version__}")
     ap.add_argument("--token", default=os.environ.get("GITHUB_TOKEN"),
                     help="GitHub token (or set GITHUB_TOKEN) for higher "
                          "rate limits; read-only public data is enough")
@@ -356,13 +440,15 @@ def main(argv=None):
     if not urls:
         ap.error("give at least one issue URL or --file")
 
+    urls = list(dict.fromkeys(urls))  # dedupe: save rate-limit budget
     results = rank_results([check_one(u, args.token) for u in urls])
     lang = "zh" if args.zh else "en"
 
     if args.json:
         print(json.dumps(results[0] if len(results) == 1 else results,
                           ensure_ascii=False, indent=2))
-        return 0
+        # cron-friendly: nonzero only when every check failed
+        return 1 if all(r["score"] is None for r in results) else 0
 
     if len(results) == 1:
         r = results[0]
@@ -386,7 +472,7 @@ def main(argv=None):
         print(f"{i:>2}. {r['score']:>3}/100  {r['ref']}  "
               f"[{amounts}]  "
               f"{r['verdict_zh'] if args.zh else r['verdict']}")
-    return 0
+    return 1 if all(r["score"] is None for r in results) else 0
 
 
 if __name__ == "__main__":

@@ -41,9 +41,10 @@ issue 约 3 次请求）。Python 3.9+。
 | Assignees / 已被指派 | Already claimed = likely wasted work / 已有人认领多半白干 |
 | Bounty-like labels / 悬赏标签 | No label = verify the reward actually exists / 无标签需核实奖金 |
 | Comment count / 评论数 | Crowded issues usually have competing PRs / 热闹的题通常已有竞争者 |
-| Amount & currency / 金额与币种 | Extracts `$100`, `50 USDC`, `0.5 ETH`… from title/body/labels, flags crypto vs fiat; no amount found = verify payout / 从标题/正文/标签提取金额并区分加密货币与法币；找不到金额需核实 |
+| Amount & currency / 金额与币种 | Extracts `$100`, `$5k`, `50 USDC`, `2.5k USDC`, `0.5 ETH`, `$100 USDC`（判加密非美元）, `USDC 100`… from title/body/labels, flags crypto vs fiat; no amount found = verify payout / 从标题/正文/标签提取金额并区分加密货币与法币；找不到金额需核实 |
 | Stake / deposit required / 押金质押 | Some bots close your PR unless you pay a deposit first (-30) / 有些机器人要求先交押金否则关 PR（-30） |
-| Open PRs referencing the issue / 竞争 PR | Someone already solved it; a duplicate PR rarely wins (1 PR: -40, 2+: -60) / 已有人做完，重复 PR 很难赢（1 个 -40，2 个以上 -60） |
+| Open PRs referencing the issue / 竞争 PR | Someone already solved it; a duplicate PR rarely wins (1 PR: -40, 2+: -60). Timeline is paginated (up to 500 events) so late cross-references are not missed / 已有人做完，重复 PR 很难赢（1 个 -40，2 个以上 -60）；时间线分页拉取（至多 500 条），靠后的引用不会漏 |
+| PR passed as issue / 误传 PR | The issues API also returns PRs; a PR number scores 0 / issues API 也会返回 PR，传 PR 编号直接 0 分 |
 | AI-contribution policy / AI 贡献政策 | Some repos ban AI-generated PRs outright (-50) or require disclosure; scanned from issue text + repo description (not CONTRIBUTING.md, so no mention ≠ allowed) / 有些仓库明文禁止 AI 生成 PR（-50）或要求披露；只扫 issue 文本与仓库描述，不扫 CONTRIBUTING.md，没提及不等于允许 |
 
 Output: a 0–100 score plus a verdict — `WORTH TRYING` / `RISKY` / `SKIP`
@@ -51,18 +52,34 @@ Output: a 0–100 score plus a verdict — `WORTH TRYING` / `RISKY` / `SKIP`
 `--json` gives a single object for one URL, an array (best first) for many.
 
 输出 0–100 分与结论。批量模式输出排行榜；`--json` 单个返回对象、
-多个返回按分数排序的数组。单个 issue 失败不会中断整批，错误排在最后。
+多个返回按分数排序的数组。单个 issue 失败不会中断整批，错误排在最后；
+重复 URL 自动去重省限流；全部检查失败时退出码为 1（方便 cron 告警），
+否则为 0。否定句不会误报："no deposit required"/"无需押金" 不扣押金分，
+"AI contributions are not banned" 不判 AI 禁令。
 
 ## Tests / 测试
 
 ```bash
-python3 -m unittest discover -s tests -v   # 29 tests
+python3 -m unittest discover -s tests -v   # 40 tests
 ```
 
 ## Roadmap
 
 - Check bounty platform funding (IssueHunt / Algora badges)
 - Also scan CONTRIBUTING.md for the AI-contribution policy
+
+## Support / Donations 捐赠支持
+
+If this tool saved you time or money, a crypto tip is welcome — it
+funds further maintenance. / 如果这个工具帮你省了时间或钱，欢迎加密
+货币打赏，支持后续维护。
+
+- **USDC / USDT on Base** (EVM): `0xA1F1941506de0ba53f35EEF613EEB40AB5a38CAf`
+- **USDT on TRON (TRC-20)**: `TDu5so5PQ1myMa8BCm77onFMkUWFXh3ie2`
+
+Please double-check the chain before sending — funds sent on the
+wrong chain may be unrecoverable. / 发送前请核对链，错链转账可能
+无法找回。
 
 ## License
 
